@@ -9,6 +9,16 @@ Add a line under **Unreleased** in each pull request. When releasing, rename
 
 ## Unreleased
 
+## 0.3.1 - 2026-12-29
+
+No changes to the JavaScript API.
+
+- Requires whiskrkit-swift 0.3.1, which adds a privacy manifest
+  (`PrivacyInfo.xcprivacy`). It declares the SDK's use of `UserDefaults` and the
+  data it collects, and Xcode includes it in your app's privacy report. Set the
+  `:version` of `spm_pkg` to `0.3.1` in your Podfile. Android still uses
+  whiskrkit-android 0.3.0.
+
 ## 0.3.0 - 2026-11-23
 
 Mirrors native SDK version 0.3.0. No changes to the JavaScript API.
