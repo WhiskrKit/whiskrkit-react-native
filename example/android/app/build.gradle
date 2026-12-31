@@ -78,6 +78,8 @@ android {
     compileSdk rootProject.ext.compileSdkVersion
 
     namespace "whiskrkit.example"
+    // The fonts are shared with the iOS app.
+    sourceSets.main.assets.srcDirs += "../../assets"
     defaultConfig {
         applicationId "whiskrkit.example"
         minSdkVersion rootProject.ext.minSdkVersion

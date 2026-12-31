@@ -3,6 +3,7 @@ package com.whiskrkit
 import android.content.res.Configuration
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
@@ -12,6 +13,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import eu.whiskrkit.theme.WhiskrKitTheme
 import eu.whiskrkit.ui.WhiskrKitHost
@@ -75,6 +77,8 @@ internal data class SurveyTheme(
   val dark: SurveyColors = SurveyColors.DarkDefaults,
   val buttonCornerRadius: Float? = null,
   val toastCornerRadius: Float? = null,
+  /** The font of all survey text; `null` is the system font. */
+  val fontFamily: FontFamily? = null,
 ) {
   companion object {
     /**
@@ -84,19 +88,20 @@ internal data class SurveyTheme(
     var current by mutableStateOf(SurveyTheme())
 
     /** Reads the map sent by `setTheme`; what it leaves out keeps its default. */
-    fun fromMap(map: Map<*, *>): SurveyTheme = SurveyTheme(
+    fun fromMap(map: Map<*, *>, fontFamily: FontFamily? = null): SurveyTheme = SurveyTheme(
       light = SurveyColors.LightDefaults.with(map["light"] as? Map<*, *>),
       dark = SurveyColors.DarkDefaults.with(map["dark"] as? Map<*, *>),
       buttonCornerRadius = (map["buttonCornerRadius"] as? Number)?.toFloat(),
       toastCornerRadius = (map["toastCornerRadius"] as? Number)?.toFloat(),
+      fontFamily = fontFamily,
     )
   }
 }
 
 /**
  * `WhiskrKitHost` with the current [SurveyTheme], in the system's light or dark
- * mode. The [MaterialTheme] around it colors the parts that `WhiskrKitTheme`
- * does not cover, such as text fields, borders and errors.
+ * mode. The [MaterialTheme] around it sets the font, and colors the parts that
+ * `WhiskrKitTheme` does not cover, such as text fields, borders and errors.
  */
 @Composable
 internal fun ThemedWhiskrKitHost() {
@@ -105,9 +110,34 @@ internal fun ThemedWhiskrKitHost() {
   val isDark = nightMode == Configuration.UI_MODE_NIGHT_YES
   val colors = if (isDark) theme.dark else theme.light
 
-  MaterialTheme(colorScheme = colors.toColorScheme()) {
+  MaterialTheme(
+    colorScheme = colors.toColorScheme(),
+    typography = MaterialTheme.typography.withFontFamily(theme.fontFamily),
+  ) {
     WhiskrKitHost(theme = theme.toWhiskrKitTheme(colors)) { }
   }
+}
+
+private fun Typography.withFontFamily(family: FontFamily?): Typography = if (family == null) {
+  this
+} else {
+  copy(
+    displayLarge = displayLarge.copy(fontFamily = family),
+    displayMedium = displayMedium.copy(fontFamily = family),
+    displaySmall = displaySmall.copy(fontFamily = family),
+    headlineLarge = headlineLarge.copy(fontFamily = family),
+    headlineMedium = headlineMedium.copy(fontFamily = family),
+    headlineSmall = headlineSmall.copy(fontFamily = family),
+    titleLarge = titleLarge.copy(fontFamily = family),
+    titleMedium = titleMedium.copy(fontFamily = family),
+    titleSmall = titleSmall.copy(fontFamily = family),
+    bodyLarge = bodyLarge.copy(fontFamily = family),
+    bodyMedium = bodyMedium.copy(fontFamily = family),
+    bodySmall = bodySmall.copy(fontFamily = family),
+    labelLarge = labelLarge.copy(fontFamily = family),
+    labelMedium = labelMedium.copy(fontFamily = family),
+    labelSmall = labelSmall.copy(fontFamily = family),
+  )
 }
 
 private fun SurveyColors.toColorScheme(): ColorScheme {

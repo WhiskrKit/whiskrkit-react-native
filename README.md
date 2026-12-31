@@ -1,7 +1,7 @@
 ![WhiskrKit logo](https://whiskrkit.eu/WhiskrKit_logo.png)
 # WhiskrKit for React Native - The purr-fect feedback toolkit for modern apps.
 
-![version](https://img.shields.io/badge/version-0.4.0-blue) ![MIT](https://img.shields.io/badge/license-MIT-green)
+![version](https://img.shields.io/badge/version-0.5.0-blue) ![MIT](https://img.shields.io/badge/license-MIT-green)
 
 WhiskrKit provides a flexible and easy-to-use API for presenting questionnaires and
 feedback forms in your React Native applications. This is the React Native wrapper for
@@ -60,7 +60,7 @@ plugin 'cocoapods-spm'
 target 'YourApp' do
   spm_pkg "WhiskrKit",
           :url => "https://github.com/whiskrkit/whiskrkit-swift.git",
-          :version => "0.3.1"
+          :version => "0.3.2"
   # ...
 end
 ```
@@ -173,6 +173,7 @@ setTheme({
   darkColors: { accent: '#4DA3FF' },
   buttonCornerRadius: 12,
   toastCornerRadius: 16,
+  fontFamily: 'Raleway',
 });
 
 setTheme(null); // back to the default look
@@ -202,7 +203,32 @@ theme lives in memory only, so set it again at launch. Colors are React Native c
 `'tomato'`); `PlatformColor` is not supported. An invalid color, or a radius
 that is negative or not finite, throws a `TypeError`.
 
-Fonts, and the colors of stars, thumbs and rating scales, can't be changed.
+The colors of stars, thumbs and rating scales can't be changed.
+
+#### Custom fonts
+
+Surveys can use any font that is bundled in your native apps. If you already use
+it as the `fontFamily` of a `<Text>`, pass the same name and you are done.
+Otherwise, add the font files first:
+
+- **iOS**: add them to the app target in Xcode and list them under *Fonts
+  provided by application* (`UIAppFonts`) in `Info.plist`. The name is the font's
+  family name, such as `Raleway`.
+- **Android**: put them in `android/app/src/main/assets/fonts`. The name is the
+  file name without its extension, so name the regular file `Raleway.ttf` and the
+  bold one `Raleway_bold.ttf`.
+- **Expo**: use the `expo-font` config plugin, which does both when you build.
+
+Rebuild the app after adding a font. A few things to know:
+
+- Include a bold or semibold file for titles on iOS. Without one, they are drawn
+  in the regular weight.
+- If the app doesn't have the font, a warning goes to the native log and surveys
+  keep the system font.
+- On iOS, score buttons, thumbs, the text field, small labels and the title bar
+  of full-screen surveys keep the system font. On Android the font is used for
+  all text.
+- Text keeps growing with the user's text size setting.
 
 ### Survey completion
 

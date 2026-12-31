@@ -11,7 +11,7 @@ import UIKit
 import WhiskrKit
 
 /// Builds a `WhiskrKitTheme` from the map JavaScript sends. The map holds
-/// `light` and `dark` colors as 0xAARRGGBB numbers and optional corner radii.
+/// `light` and `dark` colors as 0xAARRGGBB numbers, optional corner radii and a font name.
 /// Whatever it leaves out looks the same as `WhiskrKitTheme.systemStyle`.
 enum SurveyTheme {
   static func make(from map: [String: Any]) -> WhiskrKitTheme {
@@ -43,6 +43,11 @@ enum SurveyTheme {
       ?? Color(.secondarySystemBackground)
 
     let buttonRadius = cornerRadius(map["buttonCornerRadius"])
+    let surveyFont = (map["fontFamily"] as? String).flatMap(SurveyFont.init(named:))
+    // The sizes are those of the system text styles at the default text size.
+    func custom(_ size: CGFloat, _ weight: UIFont.Weight, _ style: Font.TextStyle) -> Font? {
+      surveyFont?.font(size: size, weight: weight, relativeTo: style)
+    }
 
     return WhiskrKitTheme(
       container: .init(
@@ -59,21 +64,21 @@ enum SurveyTheme {
         primary: .variant(.init(
           backgroundColor: accent,
           textColor: onAccent,
-          font: .body.weight(.medium),
+          font: custom(17, .medium, .body) ?? .body.weight(.medium),
           cornerRadius: buttonRadius ?? 10
         )),
         secondary: .variant(.init(
           backgroundColor: .clear,
           textColor: custom("text", default: .label) ?? Color(.label),
-          font: .body,
+          font: custom(17, .regular, .body) ?? .body,
           cornerRadius: buttonRadius ?? 8
         ))
       ),
-      title: .init(font: .title2.weight(.bold), color: text),
-      subtitle: .init(font: .headline.weight(.semibold), color: secondaryText),
-      headline: .init(font: .headline, color: text),
-      subheadline: .init(font: .subheadline, color: secondaryText),
-      body: .init(font: .body, color: text)
+      title: .init(font: custom(22, .bold, .title2) ?? .title2.weight(.bold), color: text),
+      subtitle: .init(font: custom(17, .semibold, .headline) ?? .headline.weight(.semibold), color: secondaryText),
+      headline: .init(font: custom(17, .semibold, .headline) ?? .headline, color: text),
+      subheadline: .init(font: custom(15, .regular, .subheadline) ?? .subheadline, color: secondaryText),
+      body: .init(font: custom(17, .regular, .body) ?? .body, color: text)
     )
   }
 

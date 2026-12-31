@@ -9,6 +9,26 @@ Add a line under **Unreleased** in each pull request. When releasing, rename
 
 ## Unreleased
 
+## 0.5.0 - 2026-12-31
+
+Requires whiskrkit-swift 0.3.2: set the `:version` of `spm_pkg` to `0.3.2` in
+your Podfile. Android still uses whiskrkit-android 0.3.0.
+
+### Added
+
+- `fontFamily` in `WhiskrKitTheme`: use a font that is bundled in your app for
+  the survey text on iOS and Android.
+
+### Fixed
+
+These come with whiskrkit-swift 0.3.2 and only affect iOS:
+
+- Score buttons, thumbs and the text field stay readable when the survey's
+  background doesn't match the device's light or dark mode.
+- `secondaryText` is drawn exactly as given. It was shown at half opacity, so
+  surveys with their own `secondaryText` now show stronger subtitles.
+- The title and subtitle at the top of full-screen surveys use the theme's colors.
+
 ## 0.4.0 - 2026-12-31
 
 Still requires whiskrkit-swift 0.3.1 and whiskrkit-android 0.3.0.

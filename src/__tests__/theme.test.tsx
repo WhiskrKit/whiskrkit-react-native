@@ -101,6 +101,23 @@ describe('setTheme', () => {
     });
   });
 
+  it('sends the font family', () => {
+    expect(sent({ fontFamily: 'Raleway' })).toEqual({
+      light: {},
+      dark: {},
+      fontFamily: 'Raleway',
+    });
+  });
+
+  it('rejects a font family that is empty or not a string', () => {
+    for (const fontFamily of ['', ' ', 400]) {
+      expect(() => setTheme({ fontFamily: fontFamily as string })).toThrow(
+        TypeError
+      );
+    }
+    expect(native.setTheme).not.toHaveBeenCalled();
+  });
+
   it('rejects values that are not color strings', () => {
     for (const accent of ['nope', '', 123, {}]) {
       expect(() => setTheme({ colors: { accent: accent as string } })).toThrow(
