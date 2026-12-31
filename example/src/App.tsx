@@ -13,6 +13,8 @@ import {
   present,
   checkAndPresent,
   setAttribute,
+  setTheme,
+  type WhiskrKitTheme,
   useSurveyCompleted,
 } from 'react-native-whiskrkit';
 
@@ -40,9 +42,37 @@ const PRESETS = [
   { label: 'Unknown ID', surveyId: 'does-not-exist' },
 ];
 
+// "Brand" has its own dark accent; "Midnight" uses the same dark
+// colors in light and dark mode.
+const THEMES: { label: string; theme: WhiskrKitTheme | null }[] = [
+  { label: 'Default', theme: null },
+  {
+    label: 'Brand',
+    theme: {
+      colors: { accent: '#0066CC' },
+      darkColors: { accent: '#F5C542' },
+      buttonCornerRadius: 24,
+      toastCornerRadius: 24,
+    },
+  },
+  {
+    label: 'Midnight',
+    theme: {
+      colors: {
+        accent: '#F5C542',
+        onAccent: '#1B1B2F',
+        background: '#1B1B2F',
+        text: '#F2F2F7',
+        secondaryText: '#A5A5C0',
+      },
+    },
+  },
+];
+
 export default function App() {
   const [surveyId, setSurveyId] = useState('welcome-toast');
   const [initialized, setInitialized] = useState(false);
+  const [themeLabel, setThemeLabel] = useState('Default');
   const [log, setLog] = useState<string[]>([]);
 
   const appendLog = useCallback((message: string) => {
@@ -111,6 +141,23 @@ export default function App() {
             onPress={() => setSurveyId(preset.surveyId)}
           >
             <Text style={styles.presetText}>{preset.label}</Text>
+          </Pressable>
+        ))}
+      </View>
+
+      <Text style={styles.sectionLabel}>Theme</Text>
+      <View style={styles.presetRow}>
+        {THEMES.map(({ label, theme }) => (
+          <Pressable
+            key={label}
+            style={[styles.preset, themeLabel === label && styles.presetActive]}
+            onPress={() => {
+              setTheme(theme);
+              setThemeLabel(label);
+              appendLog(`setTheme(${label})`);
+            }}
+          >
+            <Text style={styles.presetText}>{label}</Text>
           </Pressable>
         ))}
       </View>

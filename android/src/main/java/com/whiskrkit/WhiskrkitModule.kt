@@ -11,7 +11,6 @@ import com.facebook.react.bridge.UiThreadUtil
 import com.facebook.react.bridge.WritableMap
 import eu.whiskrkit.SurveyCompletion
 import eu.whiskrkit.WhiskrKit
-import eu.whiskrkit.ui.WhiskrKitHost
 
 class WhiskrkitModule(reactContext: ReactApplicationContext) :
   NativeWhiskrkitSpec(reactContext) {
@@ -76,6 +75,11 @@ class WhiskrkitModule(reactContext: ReactApplicationContext) :
     UiThreadUtil.runOnUiThread { WhiskrKit.clearAttributes() }
   }
 
+  override fun setTheme(theme: ReadableMap?) {
+    val surveyTheme = theme?.let { SurveyTheme.fromMap(it.toHashMap()) } ?: SurveyTheme()
+    UiThreadUtil.runOnUiThread { SurveyTheme.current = surveyTheme }
+  }
+
   /**
    * Mounts the WhiskrKitHost composable in a ComposeView laid over the
    * current activity's content. This is the React Native equivalent of
@@ -94,7 +98,7 @@ class WhiskrkitModule(reactContext: ReactApplicationContext) :
 
     val host = ComposeView(activity).apply {
       tag = HOST_TAG
-      setContent { WhiskrKitHost { } }
+      setContent { ThemedWhiskrKitHost() }
     }
     root.addView(
       host,

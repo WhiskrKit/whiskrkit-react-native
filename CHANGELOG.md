@@ -9,6 +9,21 @@ Add a line under **Unreleased** in each pull request. When releasing, rename
 
 ## Unreleased
 
+### Added
+
+- `setTheme`: set the colors and corner radii of surveys on iOS and Android,
+  with separate colors for dark mode. `setTheme(null)` restores the default look.
+
+### Changed
+
+- On Android, surveys without a theme are now black and white, like on iOS.
+  They used Material's default purple before.
+
+### Fixed
+
+- On Android, surveys now follow the system's dark mode. They always used light
+  colors before.
+
 ## 0.3.1 - 2026-12-29
 
 No changes to the JavaScript API.

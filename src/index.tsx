@@ -3,6 +3,9 @@ import Whiskrkit, {
   type NativeSurveyAnswer,
   type NativeSurveyCompletion,
 } from './NativeWhiskrkit';
+import { toNativeTheme, type WhiskrKitTheme } from './theme';
+
+export type { WhiskrKitColors, WhiskrKitTheme } from './theme';
 
 /**
  * Options for {@link initialize}.
@@ -157,6 +160,31 @@ export function removeAttribute(key: string): void {
 /** Removes all global attributes. */
 export function clearAttributes(): void {
   Whiskrkit.clearAttributes();
+}
+
+/**
+ * Sets the colors and corner radii of surveys on iOS and Android.
+ *
+ * ```ts
+ * setTheme({
+ *   colors: { accent: '#0066CC' },
+ *   darkColors: { accent: '#4DA3FF' },
+ *   buttonCornerRadius: 12,
+ * });
+ * ```
+ *
+ * Surveys follow the system's light or dark mode. A color missing from
+ * `darkColors` uses its value in `colors`, then the default.
+ *
+ * Each call replaces the whole theme; `null` restores the default look. Call
+ * it before or after {@link initialize}. The theme lives in memory only, so
+ * set it again at launch.
+ *
+ * Throws a `TypeError` for a value that is not a color string, or a radius
+ * that is negative or not finite.
+ */
+export function setTheme(theme: WhiskrKitTheme | null): void {
+  Whiskrkit.setTheme(theme === null ? null : toNativeTheme(theme));
 }
 
 /** The kind of question that was answered. */

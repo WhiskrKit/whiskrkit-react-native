@@ -36,6 +36,9 @@ export interface Spec extends TurboModule {
   removeAttribute(key: string): void;
   clearAttributes(): void;
 
+  /** A `NativeTheme` (see theme.ts); `null` restores the default look. */
+  setTheme(theme: CodegenTypes.UnsafeObject | null): void;
+
   readonly onSurveyCompleted: CodegenTypes.EventEmitter<NativeSurveyCompletion>;
 }
 
