@@ -163,13 +163,14 @@ export function clearAttributes(): void {
 }
 
 /**
- * Sets the colors and corner radii of surveys on iOS and Android.
+ * Sets the colors, corner radii and font of surveys on iOS and Android.
  *
  * ```ts
  * setTheme({
  *   colors: { accent: '#0066CC' },
  *   darkColors: { accent: '#4DA3FF' },
  *   buttonCornerRadius: 12,
+ *   fontFamily: 'Raleway',
  * });
  * ```
  *
@@ -180,8 +181,9 @@ export function clearAttributes(): void {
  * it before or after {@link initialize}. The theme lives in memory only, so
  * set it again at launch.
  *
- * Throws a `TypeError` for a value that is not a color string, or a radius
- * that is negative or not finite.
+ * Throws a `TypeError` for a value that is not a color string, a radius that is
+ * negative or not finite, or an empty `fontFamily`. A font that the app doesn't
+ * have is logged natively, and surveys keep the system font.
  */
 export function setTheme(theme: WhiskrKitTheme | null): void {
   Whiskrkit.setTheme(theme === null ? null : toNativeTheme(theme));

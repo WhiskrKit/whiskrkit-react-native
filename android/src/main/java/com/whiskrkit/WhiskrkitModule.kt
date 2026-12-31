@@ -76,7 +76,10 @@ class WhiskrkitModule(reactContext: ReactApplicationContext) :
   }
 
   override fun setTheme(theme: ReadableMap?) {
-    val surveyTheme = theme?.let { SurveyTheme.fromMap(it.toHashMap()) } ?: SurveyTheme()
+    val map = theme?.toHashMap()
+    val fontFamily = (map?.get("fontFamily") as? String)
+      ?.let { SurveyFont.load(it, reactApplicationContext.assets) }
+    val surveyTheme = map?.let { SurveyTheme.fromMap(it, fontFamily) } ?: SurveyTheme()
     UiThreadUtil.runOnUiThread { SurveyTheme.current = surveyTheme }
   }
 

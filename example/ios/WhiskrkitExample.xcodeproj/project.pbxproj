@@ -7,14 +7,17 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		0BA7294C8C33241906F42C81 /* Raleway.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 0BC33D26A7E5AB5C6CD3E3C2 /* Raleway.ttf */; };
 		0C80B921A6F3F58F76C31292 /* libPods-WhiskrkitExample.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 5DCACB8F33CDC322A6C60F78 /* libPods-WhiskrkitExample.a */; };
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
 		761780ED2CA45674006654EE /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 761780EC2CA45674006654EE /* AppDelegate.swift */; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
+		C803EEA28C963C74FCD59777 /* Raleway_bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 641DC26E5F8F1ABDD260CC38 /* Raleway_bold.ttf */; };
 		CECBF00FD323BC9C1F3C87B1 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		0BC33D26A7E5AB5C6CD3E3C2 /* Raleway.ttf */ = {isa = PBXFileReference; includeInIndex = 1; name = Raleway.ttf; path = ../assets/fonts/Raleway.ttf; sourceTree = "<group>"; };
 		13B07F961A680F5B00A75B9A /* WhiskrkitExample.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = WhiskrkitExample.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		13B07FB51A68108700A75B9A /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Images.xcassets; path = WhiskrkitExample/Images.xcassets; sourceTree = "<group>"; };
 		13B07FB61A68108700A75B9A /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = WhiskrkitExample/Info.plist; sourceTree = "<group>"; };
@@ -22,6 +25,7 @@
 		3B4392A12AC88292D35C810B /* Pods-WhiskrkitExample.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-WhiskrkitExample.debug.xcconfig"; path = "Target Support Files/Pods-WhiskrkitExample/Pods-WhiskrkitExample.debug.xcconfig"; sourceTree = "<group>"; };
 		5709B34CF0A7D63546082F79 /* Pods-WhiskrkitExample.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-WhiskrkitExample.release.xcconfig"; path = "Target Support Files/Pods-WhiskrkitExample/Pods-WhiskrkitExample.release.xcconfig"; sourceTree = "<group>"; };
 		5DCACB8F33CDC322A6C60F78 /* libPods-WhiskrkitExample.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-WhiskrkitExample.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		641DC26E5F8F1ABDD260CC38 /* Raleway_bold.ttf */ = {isa = PBXFileReference; includeInIndex = 1; name = Raleway_bold.ttf; path = ../assets/fonts/Raleway_bold.ttf; sourceTree = "<group>"; };
 		761780EC2CA45674006654EE /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AppDelegate.swift; path = WhiskrkitExample/AppDelegate.swift; sourceTree = "<group>"; };
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = WhiskrkitExample/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
@@ -51,6 +55,15 @@
 			name = WhiskrkitExample;
 			sourceTree = "<group>";
 		};
+		19F9FAC34E4A0D497D706E84 /* Fonts */ = {
+			isa = PBXGroup;
+			children = (
+				0BC33D26A7E5AB5C6CD3E3C2 /* Raleway.ttf */,
+				641DC26E5F8F1ABDD260CC38 /* Raleway_bold.ttf */,
+			);
+			name = Fonts;
+			sourceTree = "<group>";
+		};
 		2D16E6871FA4F8E400B85C8A /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
@@ -75,6 +88,7 @@
 				83CBBA001A601CBA00E9B192 /* Products */,
 				2D16E6871FA4F8E400B85C8A /* Frameworks */,
 				BBD78D7AC51CEA395F1C20DB /* Pods */,
+				19F9FAC34E4A0D497D706E84 /* Fonts */,
 			);
 			indentWidth = 2;
 			sourceTree = "<group>";
@@ -161,6 +175,8 @@
 				81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */,
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
 				CECBF00FD323BC9C1F3C87B1 /* PrivacyInfo.xcprivacy in Resources */,
+				0BA7294C8C33241906F42C81 /* Raleway.ttf in Resources */,
+				C803EEA28C963C74FCD59777 /* Raleway_bold.ttf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

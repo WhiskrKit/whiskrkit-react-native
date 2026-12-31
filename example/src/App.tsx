@@ -67,6 +67,8 @@ const THEMES: { label: string; theme: WhiskrKitTheme | null }[] = [
       },
     },
   },
+  // Bundled from example/assets/fonts.
+  { label: 'Raleway', theme: { fontFamily: 'Raleway' } },
 ];
 
 export default function App() {

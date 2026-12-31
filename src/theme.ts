@@ -34,6 +34,11 @@ export interface WhiskrKitTheme {
   buttonCornerRadius?: number;
   /** Corner radius of toasts, in points or dp. */
   toastCornerRadius?: number;
+  /**
+   * Font of the survey text. The font must be bundled in the native apps, as
+   * for a React Native `<Text>`, and takes the same name as `fontFamily` there.
+   */
+  fontFamily?: string;
 }
 
 const roles = [
@@ -56,6 +61,7 @@ export type NativeTheme = {
   dark: NativeColors;
   buttonCornerRadius?: number;
   toastCornerRadius?: number;
+  fontFamily?: string;
 };
 
 /**
@@ -78,6 +84,15 @@ export function toNativeTheme(theme: WhiskrKitTheme): NativeTheme {
       );
     }
     native[key] = radius;
+  }
+  const fontFamily: unknown = theme.fontFamily;
+  if (fontFamily !== undefined && fontFamily !== null) {
+    if (typeof fontFamily !== 'string' || fontFamily.trim() === '') {
+      throw new TypeError(
+        'WhiskrKit theme "fontFamily" must be the name of a font, such as "Raleway"'
+      );
+    }
+    native.fontFamily = fontFamily;
   }
   return native;
 }
