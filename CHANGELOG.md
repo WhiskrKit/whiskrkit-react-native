@@ -1,13 +1,17 @@
 # Changelog
 
 All notable changes to the WhiskrKit React Native wrapper are listed here.
-Versions follow [Semantic Versioning](https://semver.org) and mirror the native
-SDK version they require.
+Versions follow [Semantic Versioning](https://semver.org). From 0.4.0 they no
+longer mirror the native SDK version; each release lists the versions it requires.
 
 Add a line under **Unreleased** in each pull request. When releasing, rename
 **Unreleased** to the new version and date, and start a new empty section.
 
 ## Unreleased
+
+## 0.4.0 - 2026-12-31
+
+Still requires whiskrkit-swift 0.3.1 and whiskrkit-android 0.3.0.
 
 ### Added
 
