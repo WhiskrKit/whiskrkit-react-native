@@ -62,6 +62,12 @@ public final class WhiskrKitBridge: NSObject {
     Task { @MainActor in WhiskrKit.shared.clearAttributes() }
   }
 
+  /// `nil` restores the default look.
+  @objc public static func setTheme(_ theme: NSDictionary?) {
+    let theme = (theme as? [String: Any]).map(SurveyTheme.make) ?? .systemStyle
+    Task { @MainActor in WhiskrKit.shared.setTheme(theme) }
+  }
+
   /// JavaScript booleans and numbers both arrive as NSNumber; only a CFBoolean is a bool.
   static func attributeValue(_ raw: Any) -> AttributeValue? {
     switch raw {

@@ -55,6 +55,10 @@
     [WhiskrKitBridge clearAttributes];
 }
 
+- (void)setTheme:(NSDictionary *)theme {
+    [WhiskrKitBridge setTheme:theme];
+}
+
 - (std::shared_ptr<facebook::react::TurboModule>)getTurboModule:
     (const facebook::react::ObjCTurboModule::InitParams &)params
 {

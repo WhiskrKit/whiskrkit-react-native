@@ -1,7 +1,7 @@
 ![WhiskrKit logo](https://whiskrkit.eu/WhiskrKit_logo.png)
 # WhiskrKit for React Native - The purr-fect feedback toolkit for modern apps.
 
-![version](https://img.shields.io/badge/version-0.3.1-blue) ![MIT](https://img.shields.io/badge/license-MIT-green)
+![version](https://img.shields.io/badge/version-0.4.0-blue) ![MIT](https://img.shields.io/badge/license-MIT-green)
 
 WhiskrKit provides a flexible and easy-to-use API for presenting questionnaires and
 feedback forms in your React Native applications. This is the React Native wrapper for
@@ -25,6 +25,7 @@ from JavaScript:
 * **Flexible presentation styles**: toasts (banners), sheets, full-screen forms
 * **Fully native UI**: SwiftUI on iOS, Jetpack Compose on Android, with no JavaScript survey UI
 * **Backend-driven targeting**: session counts, time intervals, audience percentages, repeat policies
+* **Your brand**: colors and corner radii from JavaScript, with separate dark mode colors
 * **Offline-safe**: failed submissions queue natively and retry when connectivity returns
 * **Accessibility first**: native VoiceOver and TalkBack support on every component
 
@@ -128,6 +129,7 @@ present('welcome-toast');
 | `setAttributes(attributes)` | `attributes: Record<string, string \| number \| boolean>` | `void` | iOS, Android |
 | `removeAttribute(key)` | `key: string` | `void` | iOS, Android |
 | `clearAttributes()` | — | `void` | iOS, Android |
+| `setTheme(theme)` | `theme: WhiskrKitTheme \| null` | `void` | iOS, Android |
 | `onSurveyCompleted(listener)` | `listener: (completion: SurveyCompletion) => void` | `Subscription` | iOS, Android |
 | `useSurveyCompleted(listener)` | `listener: (completion: SurveyCompletion) => void` | `void` (React hook) | iOS, Android |
 
@@ -157,6 +159,50 @@ Values are strings, finite numbers or booleans; anything else throws a
 `TypeError`. Limits: 20 attributes, keys of 1 to 64 characters, text values up
 to 256 characters; the native SDK trims the rest. Do not send personal data
 (emails, phone numbers, names, IBANs, card numbers): the server drops it See [Privacy](https://whiskrkit.eu/docs/attributes/#privacy).
+
+### Theming
+
+By default surveys are black and white, and follow the system's light or dark
+mode. Use `setTheme` to match your brand:
+
+```ts
+import { setTheme } from 'react-native-whiskrkit';
+
+setTheme({
+  colors: { accent: '#0066CC' },
+  darkColors: { accent: '#4DA3FF' },
+  buttonCornerRadius: 12,
+  toastCornerRadius: 16,
+});
+
+setTheme(null); // back to the default look
+```
+
+Every color is optional:
+
+| Color | Used for | When left out |
+| --- | --- | --- |
+| `accent` | Primary button background | Default |
+| `onAccent` | Primary button text | Black or white, whichever is easier to read on a custom `accent` |
+| `background` | Sheet, full-screen and toast background | Default |
+| `text` | Titles, body text and the secondary button | Default |
+| `secondaryText` | Subtitles and descriptions | Default |
+| `selection` | Selected multiple-choice options | Same as `accent` |
+
+A color missing from `darkColors` uses its value in `colors`, then the default.
+So a color you only set in `colors` is the same in both modes: when you set
+`background`, `text` or `secondaryText`, set it in `darkColors` too. Dark mode is the system setting.
+
+On iOS, score buttons, thumbs and the text field keep system colors that follow
+light or dark mode. So use a light `background` in light mode and a dark one in
+dark mode, rather than one dark background for both.
+
+Each call replaces the whole theme. Call it before or after `initialize`. The
+theme lives in memory only, so set it again at launch. Colors are React Native color strings (`'#0066CC'`, `'rgb(0, 102, 204)'`,
+`'tomato'`); `PlatformColor` is not supported. An invalid color, or a radius
+that is negative or not finite, throws a `TypeError`.
+
+Fonts, and the colors of stars, thumbs and rating scales, can't be changed.
 
 ### Survey completion
 
