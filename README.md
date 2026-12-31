@@ -194,16 +194,16 @@ A color missing from `darkColors` uses its value in `colors`, then the default.
 So a color you only set in `colors` is the same in both modes: when you set
 `background`, `text` or `secondaryText`, set it in `darkColors` too. Dark mode is the system setting.
 
-On iOS, score buttons, thumbs and the text field keep system colors that follow
-light or dark mode. So use a light `background` in light mode and a dark one in
-dark mode, rather than one dark background for both.
+On iOS, score buttons, thumbs and the text field use a fixed light or dark look,
+whichever suits your `background`. This needs whiskrkit-swift 0.3.2 or later in
+your Podfile. Choose a `text` color that is easy to read on your `background`.
 
 Each call replaces the whole theme. Call it before or after `initialize`. The
 theme lives in memory only, so set it again at launch. Colors are React Native color strings (`'#0066CC'`, `'rgb(0, 102, 204)'`,
 `'tomato'`); `PlatformColor` is not supported. An invalid color, or a radius
 that is negative or not finite, throws a `TypeError`.
 
-The colors of stars, thumbs and rating scales can't be changed.
+The colors of stars, thumbs and selected scores can't be changed.
 
 #### Custom fonts
 
